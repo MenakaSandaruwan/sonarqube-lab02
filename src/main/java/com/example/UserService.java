@@ -28,16 +28,15 @@ public class UserService {
     public void notUsed() {
         System.out.println("I am never called");
     }
-}
-package main.java.com.example;
 
-public class App {
-public static void main(String[] args) throws Exception { 
-Calculator calc = new Calculator(); 
-System.out.println(calc.calculate(10, 5, "add-again")); 
-UserService service = new UserService(); 
-service.findUser("admin"); 
-service.deleteUser("admin"); // NEW dangerous call 
+    // EVEN WORSE: another SQL injection 
+public void deleteUser(String username) throws Exception { 
+Connection conn = 
+DriverManager.getConnection("jdbc:mysql://localhost/db", 
+"root", password); 
+Statement st = conn.createStatement(); 
+String query = 
+"DELETE FROM users WHERE name = '" + username + "'"; 
+st.execute(query); 
 } 
-
 }

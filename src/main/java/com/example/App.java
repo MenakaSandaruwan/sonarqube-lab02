@@ -6,7 +6,7 @@ Calculator calc = new Calculator();
 System.out.println(calc.calculate(10, 5, "add-again")); 
 UserService service = new UserService(); 
 service.findUser("admin"); 
-service.deleteUser("admin"); // NEW dangerous call 
+service.deleteUser("admin"); // NEW dangerous call
 } 
 
 }
